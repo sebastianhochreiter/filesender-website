@@ -2,6 +2,12 @@
 
 Statische Website für filesender.org. Astro, kein CMS, kein Datenbankserver.
 
+Vorschau: https://sebastianhochreiter.github.io/filesender-website/
+
+Die Vorschau trägt `noindex`, damit sie nicht in Suchmaschinen landet. Für den
+echten Betrieb an der Domain fällt der Schalter in `scripts/prefix-paths.mjs`
+weg, weil die Seite dann an der Wurzel steht.
+
 ## Aufbau
 
 ```
