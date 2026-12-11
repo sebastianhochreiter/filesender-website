@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender deployment: requirements, storage and operations" description="Install FileSender on a single server or in containers: PHP and database requirements, SAML2 or OIDC setup, local or S3 storage, cron job, quotas and rate limits." path="/deployment/">
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / Deployment</p>
+    <h1 style="max-width:22ch">Running FileSender without surprises</h1>
+    <p class="lead">The application is small. The parts around it, identity, storage and the cron job, are what decide whether it behaves.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>Requirements</h2>
+    <table class="table">
+      <tr><th style="width:30%">Component</th><th>Requirement</th></tr>
+      <tr><td>PHP</td><td>8.x with the extensions for the database driver, intl, and the usual string and JSON support. PHP 7.4 is no longer supported.</td></tr>
+      <tr><td>Database</td><td>MySQL or MariaDB. The schema is created and upgraded by the bundled database script.</td></tr>
+      <tr><td>Web server</td><td>nginx or Apache. Buffering must be off for uploads, and the body size limit has to allow a chunk.</td></tr>
+      <tr><td>Disk</td><td>About a gigabyte for the application, plus whatever the transfers need. With S3, almost nothing locally.</td></tr>
+      <tr><td>Identity</td><td>SimpleSAMLphp for SAML2, or any OpenID Connect provider. A test installation can authenticate locally.</td></tr>
+      <tr><td>Mail</td><td>An SMTP relay for the notifications. Without it, transfers work but nobody is told about them.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Storage choices</h2>
+    <div class="grid3">
+      <div class="card"><h3>Local disk</h3><p>Simplest to run, needs capacity planning and a backup story. Bucket layouts keep directories from growing without bound.</p></div>
+      <div class="card"><h3>S3</h3><p>Scales without touching the server, and moves the backup question to the bucket policy. Range requests and encrypted transfers are supported.</p></div>
+      <div class="card"><h3>Forwarding</h3><p>A national instance can forward a transfer to a regional one, so storage stays where the recipient's institution expects it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The things that bite</h2>
+    <ul class="facts">
+      <li><b>The cron job.</b> Expiry, cleanup and statistics all run there. Without it nothing is deleted.</li>
+      <li><b>Behind a TLS terminator.</b> Set the trusted proxy and the forwarded protocol, otherwise the application redirects in a loop.</li>
+      <li><b>Upload buffering.</b> A proxy that buffers whole requests will make large uploads look like they hang.</li>
+      <li><b>Output buffering.</b> A stray notice printed before the configuration JavaScript breaks the page without an error.</li>
+      <li><b>Time zone.</b> The database session and PHP must agree, or expiries drift by an hour.</li>
+      <li><b>Mail deliverability.</b> SPF, DKIM and a relay that accepts the sender domain, or notifications end up in spam.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Configuration, without reading the code</h2>
+    <p>Everything from chunk size to quotas has a documented key with a default, its type and the version it appeared in. The settings reference is generated from the same defaults file the application uses, so it does not drift.</p>
+    <table class="table">
+      <tr><th style="width:34%">Setting</th><th>Purpose</th></tr>
+      <tr><td>Transfer limits</td><td>Maximum size, number of files, recipients and days valid, per site and per user class.</td></tr>
+      <tr><td>Quotas</td><td>Host wide and per user, so one person cannot fill the disk.</td></tr>
+      <tr><td>Rate limits</td><td>Guest actions and login attempts, to keep automation from turning into abuse.</td></tr>
+      <tr><td>Storage</td><td>Filesystem layout or S3 endpoint, bucket and credentials.</td></tr>
+      <tr><td>Authentication</td><td>Identity provider type, attribute mapping, and which attributes become the user's name and email.</td></tr>
+    </table>
+    <p style="margin-top:24px"><a class="btn" href="https://docs.filesender.org/">Read the installation guide</a></p>
+  </div>
+</section>
+</Base>

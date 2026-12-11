@@ -1,0 +1,84 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender features: encryption, limits, SAML2, S3 storage" description="Every feature of FileSender 3.16: chunked uploads of any size, browser side encryption, expiry dates, download limits, guests and vouchers, SAML2 and OIDC login, S3 or local storage, REST API and CLI." path="/features/" translation="/de/features/" schema={`{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"FileSender","item":"https://filesender.org/"},
+    {"@type":"ListItem","position":2,"name":"Features","item":"https://filesender.org/features/"}
+  ]
+}`}>
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / Features</p>
+    <h1 style="max-width:24ch">Everything FileSender 3.16 does</h1>
+    <p class="lead">This is the complete list, not a selection. It covers what the application does today, and where a limit exists it says so.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>Sending</h2>
+    <table class="table">
+      <tr><th style="width:32%">Feature</th><th>What it means</th></tr>
+      <tr><td>Uploads of any size</td><td>Files are split into 5 MB chunks by default and sent in parallel by several workers. The chunk size, the number of workers and the retries are configuration, not code.</td></tr>
+      <tr><td>Drag and drop</td><td>Files and whole directories can be dropped on the page. Directory upload can be switched off per site.</td></tr>
+      <tr><td>Encryption in the browser</td><td>The file is encrypted with AES before it is sent, using a key derived from a password the sender shares separately. The server stores ciphertext and never sees the password.</td></tr>
+      <tr><td>Recovery inside the page</td><td>A dropped chunk is retried. A silent chunk is aborted after a timeout and sent again. A browser reload starts the upload over.</td></tr>
+      <tr><td>Progress and speed</td><td>Per file and per transfer progress, with an estimate and optional bits per second display.</td></tr>
+      <tr><td>Download everything</td><td>Recipients can download files one by one or the whole transfer as a single ZIP archive.</td></tr>
+    </table>
+
+    <h2 style="margin-top:56px">Controlling access</h2>
+    <table class="table">
+      <tr><th style="width:32%">Feature</th><th>What it means</th></tr>
+      <tr><td>Recipients by email</td><td>Each recipient gets their own link and token, so access can be withdrawn per person.</td></tr>
+      <tr><td>Share by link</td><td>A transfer can be created without recipients and the link shared through any channel.</td></tr>
+      <tr><td>Expiry date</td><td>Every transfer expires. The site sets the default and the maximum, the sender picks the date within that.</td></tr>
+      <tr><td>Download limit</td><td>A transfer can close after a number of downloads, counted per transfer, and it closes as soon as the last allowed download ends.</td></tr>
+      <tr><td>Password</td><td>An optional password per transfer, in addition to the token in the link.</td></tr>
+      <tr><td>Guests</td><td>People without an institutional account can be invited to upload or download, with their own limits and expiry.</td></tr>
+      <tr><td>Vouchers</td><td>A sender can issue a voucher that lets someone upload into the institution without an account, with or without an email being sent.</td></tr>
+    </table>
+
+    <h2 style="margin-top:56px">Identity and storage</h2>
+    <table class="table">
+      <tr><th style="width:32%">Feature</th><th>What it means</th></tr>
+      <tr><td>SAML2</td><td>Through SimpleSAMLphp, with per site attribute mapping and support for eduGAIN.</td></tr>
+      <tr><td>OIDC</td><td>An OpenID Connect endpoint is included, so a provider like Keycloak or Entra ID can be used without SAML.</td></tr>
+      <tr><td>Local users</td><td>For tests and small installations, a local identity provider in SimpleSAMLphp is documented.</td></tr>
+      <tr><td>Local disk</td><td>The default storage, chunked on the filesystem, with per day, per hour and per identity provider bucket layouts.</td></tr>
+      <tr><td>S3</td><td>An S3 compatible bucket can hold files instead of local disk, including encrypted transfers and range requests.</td></tr>
+      <tr><td>Forwarding</td><td>Transfers can be forwarded to another FileSender instance, so a national service can hand off to a regional one.</td></tr>
+    </table>
+
+    <h2 style="margin-top:56px">Operation and automation</h2>
+    <table class="table">
+      <tr><th style="width:32%">Feature</th><th>What it means</th></tr>
+      <tr><td>REST API</td><td>Transfers, files, guests and site information over JSON, with token or session authentication.</td></tr>
+      <tr><td>Command line</td><td>Scripts under <code>scripts/client</code> for creating transfers and uploading without a browser, plus maintenance scripts for cron.</td></tr>
+      <tr><td>Quotas and rates</td><td>Host and per user quotas, and configurable rate limits for guest and upload actions.</td></tr>
+      <tr><td>Audit log</td><td>Every transfer carries its own audit trail: creation, upload, downloads, expiry and deletion.</td></tr>
+      <tr><td>Shredding</td><td>Files can be overwritten before deletion, so they are not simply unlinked.</td></tr>
+      <tr><td>Statistics</td><td>Aggregated counts of active users, available transfers and storage use, written by the cron job.</td></tr>
+      <tr><td>Themes and languages</td><td>Three bundled themes and translations for more than twenty languages, with per site overrides.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Known limits</h2>
+    <ul class="facts">
+      <li><b>Resume after a reload.</b> The page keeps retrying, but a closed tab loses the upload state.</li>
+      <li><b>Visible checksums.</b> Work in progress, so the recipient cannot yet verify a hash.</li>
+      <li><b>Webhooks.</b> No outbound events, integrations poll the API.</li>
+      <li><b>Native apps.</b> None, and none planned. The web interface is responsive.</li>
+    </ul>
+    <p style="margin-top:26px"><a class="btn line" href="../faq/">Common questions</a></p>
+  </div>
+</section>
+</Base>

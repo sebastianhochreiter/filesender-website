@@ -1,0 +1,51 @@
+# FileSender
+
+> FileSender is an open source, self-hosted web application for sending large files.
+> The sender decides who may download, for how long and how often. Institutions run
+> it on their own servers, behind their own identity provider, so files never pass
+> through a third party cloud account.
+
+FileSender 3.16, BSD-3-Clause, maintained under the Commons Conservancy.
+Written in PHP, runs with MySQL or MariaDB behind nginx or Apache, stores files on
+local disk or in an S3 compatible bucket.
+
+## Start here
+
+- [What FileSender does](https://filesender.org/features/): the complete feature list of 3.16, including what is not there yet
+- [How a transfer works](https://filesender.org/how-it-works/): login, chunked upload, encryption, download, deletion
+- [Deployment](https://filesender.org/deployment/): requirements, storage choices, cron job, configuration
+- [Security](https://filesender.org/security/): authentication, encryption layers, retention, what an operator decides
+- [API and CLI](https://filesender.org/api/): endpoints, authentication, error codes, command line scripts
+- [FAQ](https://filesender.org/faq/): sixteen answers on size, encryption, identity, retention and licensing
+- [Quickstart](https://filesender.org/quickstart/): a working installation in about ten minutes
+- [When to use it](https://filesender.org/compare/): FileSender against Globus and commercial transfer services, including the cases where it is the wrong tool
+- [News](https://filesender.org/news/): releases and project updates, with an RSS feed
+- [About the project](https://filesender.org/about/): governance, contributors, how to take part
+- [Deutsch](https://filesender.org/de/): die wichtigsten Seiten auf Deutsch
+
+## Facts
+
+- Licence: BSD 3 clause. Free to run, modify and offer as a service.
+- Current release: 3.16, December 2026.
+- Authentication: SAML2 through SimpleSAMLphp, or OpenID Connect. No local passwords in a normal installation.
+- Uploads: chunked, parallel, retried inside the page. No resume after a browser reload.
+- Encryption: optional, in the browser, before upload. The server stores ciphertext.
+- Access control: expiry date, download limit, optional password, per recipient tokens.
+- Guests: invitations without an account, and upload vouchers.
+- Storage: local filesystem with bucket layouts, or S3.
+- Automation: REST API, command line scripts, cron tasks for expiry and cleanup.
+- Operations: quotas, rate limits, audit log per transfer, optional shredding, statistics.
+- Languages: more than twenty interface translations, three bundled themes.
+- Not available: native mobile apps, outbound webhooks, recipient visible checksums (in progress).
+
+## Documentation
+
+- [Documentation](https://docs.filesender.org/)
+- [Source code](https://github.com/filesender/filesender)
+- [Releases](https://github.com/filesender/filesender/releases)
+- [Mailing lists](https://docs.filesender.org/filesender/mailinglist)
+
+## Optional
+
+- [Full text for language models](https://filesender.org/llms-full.txt): the content of the pages above in one file
+- [Accessibility](https://filesender.org/accessibility/): WCAG 2.2 AA status, what is done and what is open

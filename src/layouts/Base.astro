@@ -1,0 +1,107 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  lang?: "en" | "de";
+  translation?: string;
+  schema?: string;
+}
+import "../styles/site.css";
+const { title, description, path, lang = "en", translation, schema } = Astro.props;
+const base = "https://filesender.org";
+const isDe = lang === "de";
+
+const nav = isDe
+  ? [
+      { href: "/de/features/", label: "Funktionen" },
+      { href: "/de/quickstart/", label: "Schnellstart" },
+      { href: "/how-it-works/", label: "Ablauf" },
+      { href: "/deployment/", label: "Betrieb" },
+      { href: "/security/", label: "Sicherheit" },
+      { href: "/api/", label: "API" },
+      { href: "/de/faq/", label: "Fragen" },
+      { href: "/about/", label: "Projekt" },
+      { href: "/", label: "English", lang: "en" },
+    ]
+  : [
+      { href: "/features/", label: "Features" },
+      { href: "/quickstart/", label: "Quickstart" },
+      { href: "/how-it-works/", label: "How it works" },
+      { href: "/deployment/", label: "Deployment" },
+      { href: "/security/", label: "Security" },
+      { href: "/api/", label: "API" },
+      { href: "/faq/", label: "FAQ" },
+      { href: "/about/", label: "About" },
+      { href: "/news/", label: "News" },
+      { href: "/de/", label: "Deutsch", lang: "de" },
+    ];
+const current = path.replace(/\/$/, "");
+const isCurrent = (href: string) => href.replace(/\/$/, "") === current;
+const alt = translation
+  ? [
+      `<link rel="alternate" hreflang="${isDe ? "en" : "de"}" href="${base}${translation}">`,
+      `<link rel="alternate" hreflang="${isDe ? "de" : "en"}" href="${base}${path}">`,
+      `<link rel="alternate" hreflang="x-default" href="${base}${isDe ? translation : path}">`,
+    ].join("\n")
+  : "";
+---
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${base}${path}`} />
+    {translation && <Fragment set:html={alt} />}
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="FileSender facts for language models" />
+    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="FileSender news" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FileSender" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${base}/assets/illustratie-1.webp`} />
+    <meta property="og:url" content={`${base}${path}`} />
+    <meta property="og:locale" content={isDe ? "de_DE" : "en_GB"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/nunito-sans-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {schema && <script type="application/ld+json" set:html={schema} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{isDe ? "Zum Inhalt springen" : "Skip to content"}</a>
+    <header class="head">
+      <div class="wrap bar">
+        <a class="logo" href={isDe ? "/de/" : "/"} aria-label={isDe ? "FileSender, Startseite" : "FileSender, home"}>
+          <img src="/assets/logo-only.png" alt="FileSender" width="273" height="150" />
+        </a>
+        <nav class="top" aria-label={isDe ? "Hauptnavigation" : "Main"}>
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              hreflang={item.lang}
+              lang={item.lang}
+            >{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <span>{isDe ? "FileSender ist ein Projekt der Commons Conservancy." : "FileSender is a project of the Commons Conservancy."}</span>
+        <a href={isDe ? "/de/features/" : "/features/"}>{isDe ? "Funktionen" : "Features"}</a>
+        <a href={isDe ? "/de/quickstart/" : "/quickstart/"}>{isDe ? "Schnellstart" : "Quickstart"}</a>
+        <a href="/deployment/">{isDe ? "Betrieb" : "Deployment"}</a>
+        <a href={isDe ? "/de/faq/" : "/faq/"}>{isDe ? "Fragen" : "FAQ"}</a>
+        <a href="/llms.txt">llms.txt</a>
+        <span class="right">BSD-3-Clause · V3.16</span>
+      </div>
+    </footer>
+  </body>
+</html>

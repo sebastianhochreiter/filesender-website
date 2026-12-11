@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="How a FileSender transfer works, step by step" description="From login to deletion: what happens when someone sends a file with FileSender, which requests the browser makes, where the bytes are stored and when they are removed." path="/how-it-works/">
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / How it works</p>
+    <h1 style="max-width:22ch">What happens between choosing a file and deleting it</h1>
+    <p class="lead">A transfer is a small state machine. Understanding it explains most of the questions administrators ask, from disk usage to why a job in the cron matters.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>For the sender</h2>
+    <ol style="color:#5b5b5b;max-width:70ch">
+      <li><b>Sign in.</b> The browser is redirected to the institution's identity provider and comes back with an assertion. FileSender creates or updates a local user record keyed by the identity, and never stores the password.</li>
+      <li><b>Describe the transfer.</b> Files, recipients or link mode, expiry date, optional password and download limit. The site can restrict each of these to a range.</li>
+      <li><b>Upload.</b> The browser asks the server to create the transfer and each file, then sends the file in chunks with parallel workers. Each chunk is a PUT with an offset, so a chunk can be sent again without touching the others.</li>
+      <li><b>Encrypt, if chosen.</b> Encryption happens in the browser before the chunk is sent. The key is derived from the password, and the server only sees ciphertext and the wrapped key material it needs to serve the download.</li>
+      <li><b>Complete.</b> When every file reports complete, the transfer is made available and the recipients are notified. If the completion request arrives before the last file, the server answers 409 and the client repeats it.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>For the recipient</h2>
+    <p class="lead">The recipient opens a link that carries a token. No account is required unless the site demands one, which is a per site setting.</p>
+    <ol style="color:#5b5b5b;max-width:70ch">
+      <li>The download page shows the files, the remaining days and the remaining downloads.</li>
+      <li>A password, if set, is checked before any file is served.</li>
+      <li>Files are streamed from storage, one by one or as a ZIP built on the fly.</li>
+      <li>Each download is written to the audit log, and the download counter moves the transfer towards its limit.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What the server does in the background</h2>
+    <table class="table">
+      <tr><th style="width:34%">Task</th><th>What it does</th></tr>
+      <tr><td>Expire transfers</td><td>Closes transfers whose date has passed, and deletes the stored files.</td></tr>
+      <tr><td>Close finished transfers</td><td>Closes transfers that reached their download limit, as a safety net behind the immediate close.</td></tr>
+      <tr><td>Remove failed transfers</td><td>Deletes transfers that never completed, after a configurable number of days.</td></tr>
+      <tr><td>Clean audit logs</td><td>Removes entries older than the retention period, separately from the files themselves.</td></tr>
+      <tr><td>Statistics</td><td>Writes storage use, active users and available transfers for the graphs in the admin interface.</td></tr>
+    </table>
+    <p class="note">The cron job is not optional. Without it, expired transfers keep their files and nothing is cleaned up.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Where the bytes actually are</h2>
+    <p>With local storage, a transfer is written chunk by chunk under the configured filesystem layout, which can bucket by day, hour or identity provider to keep directories manageable. With S3, each chunk is an object in the bucket, named after its offset, and the server lists them when a file is completed to be sure nothing is missing.</p>
+    <p>Deleting is a two step matter: the record goes, then the bytes. With shredding enabled, the bytes are overwritten first, which takes time proportional to the size and is worth scheduling outside peak hours.</p>
+    <p style="margin-top:24px"><a class="btn" href="../deployment/">How to deploy it</a></p>
+  </div>
+</section>
+</Base>

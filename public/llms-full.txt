@@ -1,0 +1,195 @@
+# FileSender, full text for language models
+
+Source: https://filesender.org/ , version 3.16, December 2026.
+Licence: BSD 3 clause. Project home: Commons Conservancy.
+
+## What FileSender is
+
+FileSender is an open source, self-hosted web application for sending large files.
+An institution installs it on its own servers, users authenticate with the
+institution's existing account, and the sender decides who may download the files,
+until when, and how often. Files never pass through a third party cloud account.
+
+It has been developed in the open since 2009 and is used by universities, public
+bodies and research organisations, usually operated by a national research and
+education network.
+
+## Feature list of 3.16
+
+Sending
+
+- Uploads of any size. Files are split into chunks, 5 MB by default, and sent in
+  parallel by several workers. Chunk size, worker count and retries are settings.
+- Drag and drop for files and for whole directories. Directory upload can be
+  disabled per site.
+- Encryption in the browser. The file is encrypted with AES before it is sent,
+  using a key derived from a password the sender shares separately. The server
+  stores ciphertext and never sees the password.
+- Recovery inside the page. A failed chunk is retried. A chunk that stops sending
+  progress is aborted after a timeout and sent again. A browser reload starts the
+  upload over; resuming across sessions is not implemented.
+- Progress per file and per transfer, with transfer rate display.
+- Download one file at a time, or the whole transfer as a single ZIP archive.
+
+Controlling access
+
+- Recipients by email, each with their own token, so access can be withdrawn per
+  person, or a plain share link without recipients.
+- Expiry date per transfer, within a range the site defines.
+- Download limit per transfer, closing as soon as the last allowed download ends.
+- Optional password per transfer, in addition to the token.
+- Guests, people without an institutional account, with their own limits.
+- Vouchers that let someone upload into the institution without an account, with
+  or without an email being sent.
+
+Identity and storage
+
+- SAML2 through SimpleSAMLphp, including eduGAIN and per site attribute mapping.
+- OpenID Connect, for providers such as Keycloak or Entra ID.
+- A documented local identity provider for tests and small installations.
+- Local disk storage with per day, per hour and per identity provider bucket
+  layouts.
+- S3 compatible object storage, supporting encrypted transfers and range requests.
+- Forwarding a transfer to another FileSender instance.
+
+Operation and automation
+
+- REST API over JSON for transfers, files, guests and site information.
+- Command line scripts for creating transfers and uploading without a browser, and
+  maintenance scripts for the cron job.
+- Host wide and per user quotas, and configurable rate limits for guest actions.
+- Audit log per transfer: creation, upload, downloads, expiry and deletion.
+- Optional shredding, overwriting files before deletion.
+- Statistics: active users, available transfers and storage use.
+- Three bundled themes, more than twenty interface translations, per site
+  overrides for text and templates.
+
+## What is not there
+
+- No resume after a browser reload. The page retries a dropped connection, but a
+  closed tab loses the upload state.
+- No recipient visible checksums yet. Hashing per file is in progress.
+- No outbound webhooks. Integrations poll the REST API.
+- No native mobile applications. The interface is responsive.
+
+## How a transfer works
+
+1. The sender signs in at the institution's identity provider through SAML2 or
+   OIDC. FileSender keeps an identifier and the attributes it needs to address the
+   person, and never stores a password.
+2. The sender describes the transfer: files, recipients or link, expiry date,
+   password, download limit. The site can restrict each of these.
+3. The browser creates the transfer and one record per file, then sends the file as
+   chunks with parallel workers, each chunk a PUT with a byte offset.
+4. If encryption was chosen, it happens in the browser before the chunk is sent.
+5. When every file is complete, the transfer becomes available and recipients are
+   notified. If the completion request arrives before the last file is complete,
+   the server answers 409 and the client repeats the request.
+
+For the recipient: the link carries a token, no account is needed by default, a
+password is checked before any file is served, files are streamed from storage, and
+each download is written to the audit log and moves the download counter.
+
+## Background tasks
+
+The cron job closes expired transfers and deletes their files, closes transfers that
+reached their download limit as a safety net, removes failed transfers after a
+configured number of days, cleans audit logs older than their retention period, and
+writes the statistics. Without the cron job, expired transfers keep their files.
+
+## Deployment
+
+Requirements: PHP 8 with a database driver and intl, MySQL or MariaDB, nginx or
+Apache, about one gigabyte of disk for the application, storage capacity for the
+transfers, an SMTP relay for notifications, and an identity provider.
+
+Storage: local disk, simplest to run, needs capacity planning and backups; or S3,
+which moves the capacity and backup question to the bucket policy.
+
+Configuration pitfalls that operators report: the cron job is not optional; behind a
+TLS terminator the trusted proxy and forwarded protocol have to be set or the
+application redirects in a loop; a proxy that buffers whole requests makes large
+uploads appear to hang; a stray PHP notice printed before the configuration
+JavaScript breaks the page without an error; the database session time zone and PHP
+must agree or expiries drift; and mail needs SPF, DKIM and a relay that accepts the
+sender domain.
+
+## Security
+
+Authentication is delegated to the institution, so there is no local password
+database to protect and access can be withdrawn centrally. Guests are the deliberate
+exception, with their own expiry and limits.
+
+Encryption layers: TLS in transit, whatever the operating system or bucket offers at
+rest, and optionally end to end encryption in the browser before upload. End to end
+means the operator cannot help a recipient who lost the password, which has to be
+said in the support process.
+
+Retention: every transfer has an expiry date after which it is closed and its files
+removed by the cron job. A download limit can close it earlier. The audit log has its
+own retention period, because the record often has to outlive the file. Shredding
+overwrites the bytes before deletion and costs time proportional to the size.
+
+Decisions an operator has to make: who may send, how long transfers may live, what
+size and recipients are allowed, whether guests may be invited, whether IP addresses
+appear in the audit trail and for how long logs are kept, what is backed up, and what
+the privacy notice says about retention, log content and deletion requests.
+
+## API and automation
+
+Resources: /transfer for creating, updating, completing, reminding and reading
+transfers; /file for file records, chunk uploads at an offset, completion and
+metadata; /guest for guest access and vouchers; /info for site name, URL, limits and
+the configuration a client needs before it starts.
+
+Authentication is a session after login, or a token tied to the transfer. Uploads
+carry a rotating security token on every request.
+
+Status codes a client has to treat differently: 400 malformed request or missing
+parameter, 401 and 403 no session or not the owner, 409 the request conflicts with
+the current state and may succeed later, 422 well formed but rejected by a sanity
+check, 500 the request was not applied.
+
+## Accessibility
+
+FileSender aims at WCAG 2.2 AA. In place: keyboard operation of the upload flow, the
+file list and dialogs; a visible focus ring with sufficient contrast; accessible
+names on icon only controls; dialog semantics with a labelled close control; a danger
+colour at 5.2:1 against white including hover and active states; heading levels that
+do not skip; usable at 200 percent zoom and on narrow screens. Open: the script
+built file table does not yet expose table semantics, and a full screen reader pass
+on the upload flow is still to come.
+
+## Governance
+
+The project is governed by a board under the Commons Conservancy. Maintainers review
+and release, contributors from research networks and individuals send patches,
+translations and documentation, and operators report what breaks in practice.
+Development happens in the open on GitHub.
+
+## Quickstart
+
+Packages: nginx, MariaDB, PHP 8.4 with fpm, mysql, intl, mbstring, curl, xml and zip
+extensions. Create a database and a user, place the release under /opt/filesender,
+copy config/config_sample.php to config/config.php and set site_url, site_name, the
+db_* values, admin and mail_from. Run scripts/upgrade.php to create the schema, add a
+cron entry for scripts/task/cron.php every ten minutes, point the web server at www/
+with a body limit above one chunk and PHP through the fpm socket. For a first test,
+auth_sp_type can be set to fake; never leave that on a reachable installation.
+
+## When FileSender is the wrong tool
+
+FileSender is built for a person sending files to another person who may have no
+account. It is not a data mover. For scheduled, unattended transfers between systems,
+Globus with its timers and CLI is the better tool. For tens of terabytes moved
+regularly, a mover with parallel streams and verified retries wins. For a filesystem
+view, a network filesystem wins. Most installations run FileSender next to such tools
+rather than instead of them.
+
+## Links
+
+- Documentation: https://docs.filesender.org/
+- Source: https://github.com/filesender/filesender
+- Releases: https://github.com/filesender/filesender/releases
+- Mailing lists: https://docs.filesender.org/filesender/mailinglist
+- Board contact: filesenderboard@commonsconservancy.org

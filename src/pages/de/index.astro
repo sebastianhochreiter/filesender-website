@@ -1,0 +1,91 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender: gro\u00dfe Dateien sicher und verschl\u00fcsselt \u00fcbertragen" description="FileSender ist eine selbst betriebene Open-Source-Webanwendung f\u00fcr gro\u00dfe Dateien: Anmeldung \u00fcber SAML2 oder OIDC, Verschl\u00fcsselung im Browser, Ablaufdatum, Downloadlimit, lokaler Speicher oder S3." path="/de/" lang="de" translation="/">
+<div class="hero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div>
+      <h1><span class="brand">FileSender</span>: große Dateien sicher übertragen</h1>
+      <p>Eine Open-Source-Webanwendung für Dateien jeder Größe. Die Einrichtung betreibt sie selbst, die Anmeldung läuft über die eigene Nutzerverwaltung, und der Absender legt fest, wer herunterladen darf, wie lange und wie oft.</p>
+      <div class="actions">
+        <a class="btn" href="features/">Funktionen ansehen</a>
+        <a class="btn line" href="quickstart/">In zehn Minuten testen</a>
+      </div>
+    </div>
+    <div class="media"><img src="../assets/illustratie-1.webp" width="703" height="530" alt="Illustration von Personen, die Dokumente zwischen Geräten austauschen"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap split">
+    <div class="media flat"><img src="../assets/laptop.webp" width="1024" height="607" alt="Die Upload-Seite von FileSender auf einem Laptop" loading="lazy"></div>
+    <div class="txt">
+      <p class="kicker">Aktuelle Version 3.16, 7. Dezember 2026</p>
+      <h2>Eine Anwendung, die die Einrichtung selbst betreibt</h2>
+      <p>Universitäten und öffentliche Stellen installieren FileSender auf eigenen Servern, verbinden ihn mit ihrer Nutzerverwaltung und legen selbst fest, wie lange Dateien gespeichert bleiben. Es gibt kein Konto bei einem Dienstleister und keine Analyse durch Dritte.</p>
+      <p>Die Software steht unter der BSD-Lizenz. Ein Forschungsnetz kann sie seinen Mitgliedern als eigenen Dienst anbieten.</p>
+      <p><a href="features/">Alle Funktionen</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Das kann FileSender</p>
+    <h2>Für Dateien, die nicht in eine Mail passen</h2>
+    <ul class="facts">
+      <li><b>Jede Dateigröße.</b> Der Upload läuft in Blöcken und parallel, mit Wiederholung bei Verbindungsabbrüchen.</li>
+      <li><b>Verschlüsselung im Browser.</b> Dateien können vor dem Hochladen mit einem Passwort verschlüsselt werden.</li>
+      <li><b>Ablaufdatum und Downloadlimit.</b> Jeder Transfer wird nach einem Datum gelöscht und kann nach Downloads begrenzt werden.</li>
+      <li><b>Empfänger oder Link.</b> Versand per Mail oder als Link. Gäste brauchen kein Konto.</li>
+      <li><b>Eigene Anmeldung.</b> SAML2 und OIDC, kompatibel mit eduGAIN.</li>
+      <li><b>Eigener Speicher.</b> Lokale Platten oder ein S3-Bucket.</li>
+      <li><b>Ordner und Archiv.</b> Ganze Verzeichnisse hochladen, alles als ZIP herunterladen.</li>
+      <li><b>Automatisierung.</b> REST-API und Kommandozeilenskripte.</li>
+      <li><b>Gutscheine.</b> Externe Personen können Dateien an die Einrichtung senden.</li>
+      <li><b>Protokoll und Löschung.</b> Prüfspur je Transfer, optional mit Überschreiben der Daten.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Die Oberfläche</p>
+    <h2>Drei Seiten, die täglich benutzt werden</h2>
+    <div class="shots">
+      <figure class="shot">
+        <img src="../assets/shots/upload-files.webp" width="1400" height="809" alt="Upload-Seite mit drei ausgewählten Dateien" loading="lazy">
+        <figcaption>Dateien auswählen. Ordner lassen sich ebenfalls ablegen.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../assets/shots/upload-options.webp" width="1400" height="896" alt="Einstellungen für Link oder Mail, Verschlüsselung und Ablaufdatum" loading="lazy">
+        <figcaption>Link oder Mail, Verschlüsselung und Ablaufdatum.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Grenzen der Version 3.16</h2>
+    <p class="lead">Vier Einschränkungen, die man vor einem Pilotbetrieb kennen sollte. An allen wird gearbeitet.</p>
+    <ul class="facts">
+      <li><b>Keine Fortsetzung nach dem Neuladen.</b> Ein Verbindungsabbruch wird in der Seite wiederholt, ein geschlossener Tab bedeutet neuer Upload.</li>
+      <li><b>Prüfsummen sind in Arbeit.</b> Empfänger sehen noch keinen Hash zur Kontrolle.</li>
+      <li><b>Keine Webhooks.</b> Integrationen fragen die API regelmäßig ab.</li>
+      <li><b>Keine nativen Apps.</b> Die Oberfläche ist responsiv und läuft im mobilen Browser.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Wo FileSender nicht die richtige Wahl ist</h2>
+    <p>Für unbeaufsichtigte, wiederkehrende Datenbewegungen zwischen Rechnern ist ein Data Mover wie Globus das passende Werkzeug. Für den Fall, dass eine Person einer anderen eine große Datei schickt und der Empfänger kein Konto hat, ist FileSender gedacht.</p>
+    <p><a href="compare/">Der Vergleich im Detail</a></p>
+  </div>
+</section>
+</Base>

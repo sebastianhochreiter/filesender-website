@@ -1,0 +1,83 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender security and data protection" description="How FileSender handles authentication, encryption in the browser, retention, audit logs and deletion, and what an operator has to decide for a defensible data protection story." path="/security/" schema={`{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FileSender",
+      "item": "https://filesender.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Security",
+      "item": "https://filesender.org/security/"
+    }
+  ]
+}`}>
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / Security</p>
+    <h1 style="max-width:22ch">How FileSender handles security</h1>
+    <p class="lead">FileSender gives you the pieces: authentication through your own provider, encryption before the file leaves the browser, an expiry date that is enforced, and an audit trail. What you do with them is a policy decision.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>Authentication</h2>
+    <p>There is no separate password database to protect, because there are no local passwords in a normal installation. The user authenticates at the institution's identity provider through SAML2 or OIDC, and FileSender keeps only the identifier and the attributes it needs to address the person.</p>
+    <p>That also means access can be withdrawn centrally: remove the account at the identity provider and the next login fails. Guests are the deliberate exception, and they carry their own expiry and limits.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Encryption</h2>
+    <table class="table">
+      <tr><th style="width:30%">Layer</th><th>What it covers</th></tr>
+      <tr><td>Transport</td><td>TLS between browser, server and identity provider. The application can be configured to refuse plain HTTP.</td></tr>
+      <tr><td>At rest</td><td>Whatever the operating system or the S3 bucket offers. This is an operator responsibility, not an application feature.</td></tr>
+      <tr><td>End to end</td><td>Optional, in the browser, before upload. The password never reaches the server, and without it the stored bytes are useless.</td></tr>
+    </table>
+    <p class="note">End to end encryption means the operator cannot help a recipient who lost the password. That is the point, and it has to be said out loud in the support process.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Retention and deletion</h2>
+    <p>Every transfer has a date after which it is closed and its files are removed by the cron job. A download limit can close it earlier. Next to that, the audit log has its own retention period, because the record of a transfer often has to outlive the file.</p>
+    <p>Shredding overwrites the stored bytes before deletion. It costs time proportional to the size, so it is usually scheduled for the night.</p>
+    <p><a href="../how-it-works/">The lifecycle of a transfer in detail</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What an operator has to decide</h2>
+    <ul class="facts">
+      <li><b>Who may send.</b> The whole institution, certain affiliations, or only people with a specific attribute.</li>
+      <li><b>How long.</b> A default and a maximum for expiry, per user class.</li>
+      <li><b>What may leave.</b> Size limits, allowed recipients, and whether guests may be invited at all.</li>
+      <li><b>What is logged.</b> Whether IP addresses appear in the audit trail, and for how long logs are kept.</li>
+      <li><b>What is backed up.</b> Files, database or both, and for how long a restore has to be possible.</li>
+      <li><b>What is said.</b> A privacy notice that names the retention period, the log content and the contact for deletion requests.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Reporting a problem</h2>
+    <p>Security reports go to the project board. The code is public, the dependency list is short, and the release notes name security relevant changes so operators know when to upgrade.</p>
+    <p><a class="btn" href="mailto:filesenderboard@commonsconservancy.org">Contact the board</a></p>
+  </div>
+</section>
+</Base>

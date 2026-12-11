@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import releases from "../../data/releases.json";
+
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+const items = releases.filter((r: any) => !r.prerelease).slice(0, 8);
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "FileSender news",
+  url: "https://filesender.org/news/",
+  mainEntity: items.map((r: any) => ({
+    "@type": "SoftwareApplication",
+    name: `FileSender ${r.tag}`,
+    softwareVersion: r.tag,
+    datePublished: r.published,
+    url: r.url,
+  })),
+});
+---
+<Base
+  title="FileSender news and releases"
+  description="Release notes and project news for FileSender, read from the GitHub releases feed at build time."
+  path="/news/"
+  schema={schema}
+>
+  <section>
+    <div class="wrap">
+      <p class="crumb"><a href="/">FileSender</a> / News</p>
+      <h1>News</h1>
+      <p class="lead">
+        Releases are read from the project repository when this site is built, so a new version
+        appears here without anyone editing a page. The feed is <a href="/feed.xml">RSS</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:48px">
+    <div class="wrap">
+      {items.map((r: any) => (
+        <article style="margin-bottom:34px">
+          <p class="kicker">{fmt(r.published)}</p>
+          <h2 style="font-size:26px"><a href={r.url}>FileSender {r.tag} released</a></h2>
+          {r.summary && <p>{r.summary}</p>}
+        </article>
+      ))}
+      {items.length === 0 && <p>No releases found. The build could not reach GitHub.</p>}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Project posts</h2>
+      <p>
+        Longer posts, including the Thunderbird FileLink add-on from GARR and the translation
+        work, are published on the project blog.
+      </p>
+      <p><a class="btn line" href="https://filesender.org/">Project blog</a></p>
+    </div>
+  </section>
+</Base>

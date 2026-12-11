@@ -1,0 +1,76 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender Funktionen: Verschl\u00fcsselung, Limits, SAML2, S3" description="Alle Funktionen von FileSender 3.16: Blockweiser Upload, Verschl\u00fcsselung im Browser, Ablaufdatum, Downloadlimit, G\u00e4ste und Gutscheine, SAML2 und OIDC, lokaler Speicher oder S3, REST-API und Skripte." path="/de/features/" lang="de" translation="/features/">
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / Funktionen</p>
+    <h1 style="max-width:24ch">Was FileSender 3.16 kann</h1>
+    <p class="lead">Die vollständige Liste, nicht eine Auswahl. Wo eine Grenze existiert, steht sie dabei.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>Senden</h2>
+    <table class="table">
+      <tr><th style="width:32%">Funktion</th><th>Bedeutung</th></tr>
+      <tr><td>Dateien jeder Größe</td><td>Der Upload läuft in Blöcken von standardmäßig 5 MB, parallel über mehrere Worker. Blockgröße, Anzahl der Worker und Wiederholungen sind Einstellungen.</td></tr>
+      <tr><td>Drag and Drop</td><td>Dateien und ganze Verzeichnisse lassen sich ablegen. Ordner-Upload ist pro Installation abschaltbar.</td></tr>
+      <tr><td>Verschlüsselung im Browser</td><td>Die Datei wird vor dem Senden mit AES verschlüsselt, der Schlüssel stammt aus einem Passwort, das der Absender getrennt weitergibt. Der Server speichert nur Chiffrat.</td></tr>
+      <tr><td>Wiederaufnahme in der Seite</td><td>Ein fehlgeschlagener Block wird wiederholt, ein stiller Block nach Zeitüberschreitung abgebrochen und erneut gesendet. Nach einem Neuladen beginnt der Upload von vorne.</td></tr>
+      <tr><td>Fortschritt</td><td>Anzeige je Datei und je Transfer, mit geschätzter Restzeit und optionaler Übertragungsrate.</td></tr>
+      <tr><td>Alles herunterladen</td><td>Empfänger laden einzelne Dateien oder den ganzen Transfer als ZIP-Archiv.</td></tr>
+    </table>
+
+    <h2 style="margin-top:56px">Zugriff steuern</h2>
+    <table class="table">
+      <tr><th style="width:32%">Funktion</th><th>Bedeutung</th></tr>
+      <tr><td>Empfänger per Mail</td><td>Jeder Empfänger erhält einen eigenen Link und Token, Zugriff lässt sich einzeln entziehen.</td></tr>
+      <tr><td>Link-Modus</td><td>Ein Transfer ohne Empfänger, dessen Link über einen beliebigen Kanal geteilt wird.</td></tr>
+      <tr><td>Ablaufdatum</td><td>Jeder Transfer läuft ab. Die Installation setzt Standard und Maximum, der Absender wählt innerhalb dieses Bereichs.</td></tr>
+      <tr><td>Downloadlimit</td><td>Ein Transfer schließt nach einer Anzahl von Downloads und schließt sofort, wenn der letzte erlaubte Download endet.</td></tr>
+      <tr><td>Passwort</td><td>Optionales Passwort je Transfer, zusätzlich zum Token im Link.</td></tr>
+      <tr><td>Gäste</td><td>Personen ohne Konto der Einrichtung können eingeladen werden, mit eigenen Limits und Ablauf.</td></tr>
+      <tr><td>Gutscheine</td><td>Ein Absender stellt einen Gutschein aus, mit dem jemand ohne Konto in die Einrichtung hochladen kann.</td></tr>
+    </table>
+
+    <h2 style="margin-top:56px">Anmeldung und Speicher</h2>
+    <table class="table">
+      <tr><th style="width:32%">Funktion</th><th>Bedeutung</th></tr>
+      <tr><td>SAML2</td><td>Über SimpleSAMLphp, mit Attributzuordnung je Installation und Unterstützung für eduGAIN.</td></tr>
+      <tr><td>OIDC</td><td>Ein OpenID-Connect-Endpunkt ist enthalten, etwa für Keycloak oder Entra ID.</td></tr>
+      <tr><td>Lokale Benutzer</td><td>Für Tests und kleine Installationen ist ein lokaler Identity Provider dokumentiert.</td></tr>
+      <tr><td>Lokale Platte</td><td>Der Standardspeicher, blockweise auf dem Dateisystem, mit Bucket-Layouts je Tag, Stunde oder Identity Provider.</td></tr>
+      <tr><td>S3</td><td>Ein S3-kompatibler Bucket statt lokaler Platte, auch für verschlüsselte Transfers und Range Requests.</td></tr>
+      <tr><td>Weiterleitung</td><td>Ein Transfer kann an eine andere FileSender-Instanz weitergegeben werden.</td></tr>
+    </table>
+
+    <h2 style="margin-top:56px">Betrieb und Automatisierung</h2>
+    <table class="table">
+      <tr><th style="width:32%">Funktion</th><th>Bedeutung</th></tr>
+      <tr><td>REST-API</td><td>Transfers, Dateien, Gäste und Informationen zur Installation als JSON.</td></tr>
+      <tr><td>Kommandozeile</td><td>Skripte unter <code>scripts/client</code> für Transfers ohne Browser, dazu Wartungsskripte für den Cron.</td></tr>
+      <tr><td>Quoten und Limits</td><td>Quoten je Installation und je Benutzer, dazu Ratenlimits für Gast- und Upload-Aktionen.</td></tr>
+      <tr><td>Prüfspur</td><td>Jeder Transfer führt ein eigenes Protokoll: Anlage, Upload, Downloads, Ablauf, Löschung.</td></tr>
+      <tr><td>Überschreiben</td><td>Dateien können vor dem Löschen überschrieben werden.</td></tr>
+      <tr><td>Statistik</td><td>Aggregierte Zahlen zu aktiven Nutzern, verfügbaren Transfers und Speicherbelegung.</td></tr>
+      <tr><td>Sprachen und Themes</td><td>Drei mitgelieferte Themes und Übersetzungen für über zwanzig Sprachen, mit Überschreibungen je Installation.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Grenzen</h2>
+    <ul class="facts">
+      <li><b>Keine Fortsetzung nach dem Neuladen.</b> Die Seite wiederholt Fehler, ein geschlossener Tab verliert den Stand.</li>
+      <li><b>Keine sichtbaren Prüfsummen.</b> In Arbeit, Empfänger können noch keinen Hash prüfen.</li>
+      <li><b>Keine Webhooks.</b> Integrationen fragen die API ab.</li>
+      <li><b>Keine nativen Apps.</b> Die Weboberfläche ist responsiv.</li>
+    </ul>
+  </div>
+</section>
+</Base>

@@ -1,0 +1,94 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender Fragen und Antworten zu Gr\u00f6\u00dfe, Verschl\u00fcsselung, Anmeldung" description="Sechzehn Antworten zu FileSender: Dateigr\u00f6\u00dfe, Verschl\u00fcsselung im Browser, SAML2 und OIDC, Aufbewahrung und L\u00f6schung, API, Barrierefreiheit, Lizenz und Voraussetzungen." path="/de/faq/" lang="de" translation="/faq/" schema={`{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist FileSender?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Open-Source-Webanwendung, die eine Einrichtung auf eigenen Servern betreibt, um gro\u00dfe Dateien zu \u00fcbertragen. Angemeldet wird sich mit dem bestehenden Konto der Einrichtung."}}, {"@type": "Question", "name": "Ist FileSender kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Software steht unter der BSD-Lizenz und darf auch kommerziell und als White-Label-Dienst eingesetzt werden. Kosten entstehen nur f\u00fcr Server, Speicher und Betrieb."}}, {"@type": "Question", "name": "Wie gro\u00df darf eine Datei sein?", "acceptedAnswer": {"@type": "Answer", "text": "Es gibt keine Grenze in der Anwendung. Begrenzt wird durch die Konfiguration der Installation und den verf\u00fcgbaren Speicher. Der Upload l\u00e4uft blockweise, der Browser muss die Datei nicht im Speicher halten."}}, {"@type": "Question", "name": "Verschl\u00fcsselt FileSender die Dateien?", "acceptedAnswer": {"@type": "Answer", "text": "Der Transport ist mit TLS gesichert. Zus\u00e4tzlich kann der Absender die Datei im Browser mit einem Passwort verschl\u00fcsseln, bevor sie hochgeladen wird. Der Server sieht dann nur Chiffrat."}}, {"@type": "Question", "name": "Wo liegen die Dateien?", "acceptedAnswer": {"@type": "Answer", "text": "Auf lokalen Platten oder in einem S3-kompatiblen Bucket, je nach Konfiguration. In beiden F\u00e4llen auf Infrastruktur der Einrichtung."}}, {"@type": "Question", "name": "Gibt es eine Cloud-Version?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. FileSender ist Software zum Selbstbetrieb. Einige Forschungsnetze bieten ihn ihren Mitgliedern als Dienst an, betrieben bleibt es ihre Infrastruktur."}}, {"@type": "Question", "name": "Brauchen Empf\u00e4nger ein Konto?", "acceptedAnswer": {"@type": "Answer", "text": "Standardm\u00e4\u00dfig nicht. Sie brauchen den Link und, falls gesetzt, das Passwort. Eine Installation kann den Download an eine Anmeldung binden."}}, {"@type": "Question", "name": "Wie lange werden Dateien aufbewahrt?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zum Ablaufdatum des Transfers, das der Absender innerhalb des erlaubten Bereichs w\u00e4hlt. Ein Downloadlimit kann den Transfer fr\u00fcher schlie\u00dfen. Gel\u00f6scht wird durch den Cron, optional mit \u00dcberschreiben."}}, {"@type": "Question", "name": "Welche Identity Provider werden unterst\u00fctzt?", "acceptedAnswer": {"@type": "Answer", "text": "SAML2 \u00fcber SimpleSAMLphp, damit auch eduGAIN und die meisten Hochschulverb\u00fcnde, sowie OpenID Connect f\u00fcr Anbieter wie Keycloak oder Entra ID. F\u00fcr Tests ist ein lokaler Anbieter dokumentiert."}}, {"@type": "Question", "name": "Gibt es eine API?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Transfers, Dateien, G\u00e4ste und Informationen zur Installation als JSON \u00fcber HTTP. Dazu Skripte f\u00fcr die Kommandozeile, die mit der Anwendung ausgeliefert werden."}}, {"@type": "Question", "name": "L\u00e4sst sich ein Upload fortsetzen?", "acceptedAnswer": {"@type": "Answer", "text": "Innerhalb der Seite wird ein fehlgeschlagener Block wiederholt und ein stiller Block neu gesendet. Nach einem Neuladen beginnt der Upload von vorne; eine Fortsetzung \u00fcber Sitzungen hinweg gibt es noch nicht."}}, {"@type": "Question", "name": "Wie pr\u00fcfe ich einen Download?", "acceptedAnswer": {"@type": "Answer", "text": "Noch nicht so, dass der Empf\u00e4nger es sieht. Pr\u00fcfsummen je Datei sind in Arbeit, danach zeigt die Downloadseite einen Hash. Bis dahin st\u00fctzt sich die Integrit\u00e4t auf TLS und den Speicher."}}, {"@type": "Question", "name": "Welche Voraussetzungen braucht der Betrieb?", "acceptedAnswer": {"@type": "Answer", "text": "PHP 8 mit Datenbanktreiber und intl, MySQL oder MariaDB, nginx oder Apache und einen Cronjob. Speicher lokal oder S3. Etwa ein Gigabyte f\u00fcr die Anwendung selbst."}}, {"@type": "Question", "name": "Wer entwickelt FileSender?", "acceptedAnswer": {"@type": "Answer", "text": "Das Projekt wird von einem Board unter der Commons Conservancy gef\u00fchrt, mit Beitr\u00e4gen von Forschungsnetzen und einzelnen Entwicklern. Entwicklung findet offen auf GitHub statt."}}, {"@type": "Question", "name": "Ist FileSender barrierefrei?", "acceptedAnswer": {"@type": "Answer", "text": "Angestrebt ist WCAG 2.2 AA, vieles ist umgesetzt: Bedienung per Tastatur, sichtbarer Fokus, benannte Bedienelemente, Dialoge mit Titel, ausreichender Kontrast. Die Dateitabelle hat noch keine Tabellensemantik, daran wird gearbeitet."}}, {"@type": "Question", "name": "Welche Lizenz hat FileSender?", "acceptedAnswer": {"@type": "Answer", "text": "BSD 3-Klausel. Betrieb, \u00c4nderung und Angebot als Dienst sind erlaubt, solange der Copyright-Hinweis bleibt."}}]}`}>
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / Fragen</p>
+    <h1 style="max-width:24ch">Häufige Fragen</h1>
+    <p class="lead">Sechzehn Antworten zu Größe, Verschlüsselung, Anmeldung, Aufbewahrung und Lizenz.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <details>
+      <summary>Was ist FileSender?</summary>
+      <p>Eine Open-Source-Webanwendung, die eine Einrichtung auf eigenen Servern betreibt, um große Dateien zu übertragen. Angemeldet wird sich mit dem bestehenden Konto der Einrichtung.</p>
+    </details>
+    <details>
+      <summary>Ist FileSender kostenlos?</summary>
+      <p>Ja. Die Software steht unter der BSD-Lizenz und darf auch kommerziell und als White-Label-Dienst eingesetzt werden. Kosten entstehen nur für Server, Speicher und Betrieb.</p>
+    </details>
+    <details>
+      <summary>Wie groß darf eine Datei sein?</summary>
+      <p>Es gibt keine Grenze in der Anwendung. Begrenzt wird durch die Konfiguration der Installation und den verfügbaren Speicher. Der Upload läuft blockweise, der Browser muss die Datei nicht im Speicher halten.</p>
+    </details>
+    <details>
+      <summary>Verschlüsselt FileSender die Dateien?</summary>
+      <p>Der Transport ist mit TLS gesichert. Zusätzlich kann der Absender die Datei im Browser mit einem Passwort verschlüsseln, bevor sie hochgeladen wird. Der Server sieht dann nur Chiffrat.</p>
+    </details>
+    <details>
+      <summary>Wo liegen die Dateien?</summary>
+      <p>Auf lokalen Platten oder in einem S3-kompatiblen Bucket, je nach Konfiguration. In beiden Fällen auf Infrastruktur der Einrichtung.</p>
+    </details>
+    <details>
+      <summary>Gibt es eine Cloud-Version?</summary>
+      <p>Nein. FileSender ist Software zum Selbstbetrieb. Einige Forschungsnetze bieten ihn ihren Mitgliedern als Dienst an, betrieben bleibt es ihre Infrastruktur.</p>
+    </details>
+    <details>
+      <summary>Brauchen Empfänger ein Konto?</summary>
+      <p>Standardmäßig nicht. Sie brauchen den Link und, falls gesetzt, das Passwort. Eine Installation kann den Download an eine Anmeldung binden.</p>
+    </details>
+    <details>
+      <summary>Wie lange werden Dateien aufbewahrt?</summary>
+      <p>Bis zum Ablaufdatum des Transfers, das der Absender innerhalb des erlaubten Bereichs wählt. Ein Downloadlimit kann den Transfer früher schließen. Gelöscht wird durch den Cron, optional mit Überschreiben.</p>
+    </details>
+    <details>
+      <summary>Welche Identity Provider werden unterstützt?</summary>
+      <p>SAML2 über SimpleSAMLphp, damit auch eduGAIN und die meisten Hochschulverbünde, sowie OpenID Connect für Anbieter wie Keycloak oder Entra ID. Für Tests ist ein lokaler Anbieter dokumentiert.</p>
+    </details>
+    <details>
+      <summary>Gibt es eine API?</summary>
+      <p>Ja. Transfers, Dateien, Gäste und Informationen zur Installation als JSON über HTTP. Dazu Skripte für die Kommandozeile, die mit der Anwendung ausgeliefert werden.</p>
+    </details>
+    <details>
+      <summary>Lässt sich ein Upload fortsetzen?</summary>
+      <p>Innerhalb der Seite wird ein fehlgeschlagener Block wiederholt und ein stiller Block neu gesendet. Nach einem Neuladen beginnt der Upload von vorne; eine Fortsetzung über Sitzungen hinweg gibt es noch nicht.</p>
+    </details>
+    <details>
+      <summary>Wie prüfe ich einen Download?</summary>
+      <p>Noch nicht so, dass der Empfänger es sieht. Prüfsummen je Datei sind in Arbeit, danach zeigt die Downloadseite einen Hash. Bis dahin stützt sich die Integrität auf TLS und den Speicher.</p>
+    </details>
+    <details>
+      <summary>Welche Voraussetzungen braucht der Betrieb?</summary>
+      <p>PHP 8 mit Datenbanktreiber und intl, MySQL oder MariaDB, nginx oder Apache und einen Cronjob. Speicher lokal oder S3. Etwa ein Gigabyte für die Anwendung selbst.</p>
+    </details>
+    <details>
+      <summary>Wer entwickelt FileSender?</summary>
+      <p>Das Projekt wird von einem Board unter der Commons Conservancy geführt, mit Beiträgen von Forschungsnetzen und einzelnen Entwicklern. Entwicklung findet offen auf GitHub statt.</p>
+    </details>
+    <details>
+      <summary>Ist FileSender barrierefrei?</summary>
+      <p>Angestrebt ist WCAG 2.2 AA, vieles ist umgesetzt: Bedienung per Tastatur, sichtbarer Fokus, benannte Bedienelemente, Dialoge mit Titel, ausreichender Kontrast. Die Dateitabelle hat noch keine Tabellensemantik, daran wird gearbeitet.</p>
+    </details>
+    <details>
+      <summary>Welche Lizenz hat FileSender?</summary>
+      <p>BSD 3-Klausel. Betrieb, Änderung und Angebot als Dienst sind erlaubt, solange der Copyright-Hinweis bleibt.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Weiterlesen</h2>
+    <p>Die Dokumentation erklärt Installation, Konfiguration und API im Detail. Die Mailinglisten sind der Ort, an dem Betreiber Erfahrungen austauschen.</p>
+    <p style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href="https://docs.filesender.org/">Dokumentation</a>
+      <a class="btn line" href="https://docs.filesender.org/filesender/mailinglist">Mailinglisten</a>
+    </p>
+  </div>
+</section>
+</Base>

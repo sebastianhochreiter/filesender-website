@@ -1,0 +1,63 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="Wann FileSender passt und wann ein anderes Werkzeug" description="Vergleich von FileSender mit Globus und kommerziellen Transferdiensten, inklusive der F\u00e4lle, in denen ein Data Mover oder ein Dienst die bessere Wahl ist." path="/de/compare/" lang="de" translation="/compare/">
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / Wann geeignet</p>
+    <h1 style="max-width:24ch">Wann FileSender passt und wann nicht</h1>
+    <p class="lead">Für unbeaufsichtigte Datenbewegungen gibt es bessere Werkzeuge, für den Versand an Personen ohne Konto kaum. Diese Seite sagt, was was ist.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>Im Vergleich</h2>
+    <table class="table">
+      <tr><th style="width:24%">Kriterium</th><th>FileSender</th><th>Globus</th><th>Transferdienste</th></tr>
+      <tr><td>Betreiber</td><td>Die Einrichtung</td><td>Ein Dienst auf eigenen Endpunkten</td><td>Ein Anbieter</td></tr>
+      <tr><td>Client nötig</td><td>Nur der Browser</td><td>Browser, CLI oder SDK, Endpunkt je Standort</td><td>Browser oder App</td></tr>
+      <tr><td>Person zu Person</td><td>Der Hauptfall</td><td>Möglich, aber für Endpunkt zu Endpunkt gebaut</td><td>Der Hauptfall</td></tr>
+      <tr><td>Sehr große Datenmengen</td><td>Möglich, durch den Browser begrenzt</td><td>Für Terabytes gebaut</td><td>Durch Tarif und Anbieter begrenzt</td></tr>
+      <tr><td>Fortsetzen</td><td>In der Seite, nicht nach dem Neuladen</td><td>Automatisch, aufgabenbasiert</td><td>Unterschiedlich, oft nicht vorhanden</td></tr>
+      <tr><td>Prüfsummen</td><td>In Arbeit</td><td>Standard</td><td>Selten sichtbar</td></tr>
+      <tr><td>Wiederkehrende Transfers</td><td>API und Skripte</td><td>Timer und CLI, die stärkste Seite</td><td>Nein</td></tr>
+      <tr><td>Anmeldung</td><td>SAML2 oder OIDC der Einrichtung</td><td>Globus-Identität, verknüpft mit der Einrichtung</td><td>Konto beim Anbieter</td></tr>
+      <tr><td>Aufbewahrung</td><td>Von der Einrichtung festgelegt</td><td>Vom Endpunkt-Besitzer</td><td>Vom Anbieter</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>FileSender passt, wenn</h2>
+    <ul class="facts">
+      <li><b>Jemand außerhalb der Einrichtung eine Datei braucht.</b> Ein Link, kein Konto, ein Ablaufdatum und ein Nachweis über den Download.</li>
+      <li><b>Die Daten die Einrichtung nicht verlassen dürfen.</b> Dateien bleiben auf eigenem Speicher und eigener Aufbewahrungsregel.</li>
+      <li><b>Der Absender ein Mensch ist.</b> Browser und Anmeldung sind die ganze Vorbereitung.</li>
+      <li><b>Die Prüfspur im Haus bleiben soll.</b> Wer was gesendet, wer geladen und wann gelöscht wurde.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Etwas anderes passt, wenn</h2>
+    <ul class="facts">
+      <li><b>Die Aufgabe ein geplanter, unbeaufsichtigter Datentransfer ist.</b> Dafür sind Globus-Timer oder rsync über SSH gebaut.</li>
+      <li><b>Regelmäßig Dutzende Terabytes bewegt werden.</b> FileSender funktioniert, ein Data Mover mit parallelen Strömen und geprüften Wiederholungen ist das bessere Werkzeug.</li>
+      <li><b>Ein Dateisystem eingebunden werden soll.</b> Das ist Globus oder ein Netzlaufwerk, keine Transferwebsite.</li>
+      <li><b>Einmal im Jahr eine Datei verschickt wird.</b> Dafür einen Dienst zu betreiben ist mehr Aufwand als der Nutzen.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Beides nebeneinander</h2>
+    <p>Die meisten Installationen ersetzen nichts. Ein Forschungsnetz betreibt Globus für die Bewegung zwischen Clustern und FileSender für den Alltag, in dem eine Person einem Externen eine Datei schickt. Der Aufwand dafür ist eine virtuelle Maschine und ein Cronjob.</p>
+  </div>
+</section>
+</Base>

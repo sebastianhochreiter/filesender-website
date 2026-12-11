@@ -1,0 +1,205 @@
+---
+import Base from "../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender: open source file transfer for universities and public bodies" description="FileSender is a self-hosted open source web application for sending large files. SAML2 and OIDC login, encrypted transfers, expiry dates, download limits, local or S3 storage. BSD licensed." path="/" translation="/de/" schema={`{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://filesender.org/#org",
+      "name": "FileSender",
+      "url": "https://filesender.org/",
+      "logo": "https://filesender.org/assets/logo.png",
+      "sameAs": ["https://github.com/filesender/filesender", "https://docs.filesender.org/"],
+      "parentOrganization": { "@type": "Organization", "name": "Commons Conservancy" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://filesender.org/#site",
+      "url": "https://filesender.org/",
+      "name": "FileSender",
+      "publisher": { "@id": "https://filesender.org/#org" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "FileSender",
+      "applicationCategory": "FileTransferApplication",
+      "applicationSubCategory": "Self-hosted file transfer",
+      "operatingSystem": "Linux",
+      "softwareVersion": "3.16",
+      "releaseNotes": "https://github.com/filesender/filesender/releases",
+      "license": "https://opensource.org/licenses/BSD-3-Clause",
+      "url": "https://filesender.org/",
+      "downloadUrl": "https://github.com/filesender/filesender/releases",
+      "codeRepository": "https://github.com/filesender/filesender",
+      "programmingLanguage": "PHP",
+      "description": "Self-hosted open source web application for sending large files with SAML2 or OIDC login, browser side encryption, chunked uploads, expiry dates, download limits, and local or S3 storage.",
+      "featureList": [
+        "Chunked uploads of any file size",
+        "Browser side encryption with a password",
+        "SAML2 and OIDC authentication",
+        "Expiry dates and download limits",
+        "Guest invitations and upload vouchers",
+        "Local disk or S3 storage",
+        "REST API and command line scripts",
+        "Audit log and file shredding"
+      ],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "isAccessibleForFree": true
+    }
+  ]
+}`}>
+<div class="hero">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="wrap grid">
+      <div>
+        <h1><span class="brand">FileSender</span>: send large files securely and encrypted</h1>
+        <p>An open source web application for sending files of any size, quickly and securely. The sender decides who may download, for how long and how often. Your institution runs it, your identity provider handles login, and the files never pass through a cloud account.</p>
+        <div class="actions">
+          <a class="btn" href="features/">What it does</a>
+          <a class="btn line" href="https://docs.filesender.org/">Documentation</a>
+        </div>
+      </div>
+      <div class="media">
+        <img src="assets/illustratie-1.webp" width="703" height="530" alt="Illustration of people exchanging documents between devices" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div class="media flat">
+        <img src="assets/laptop.webp" width="1024" height="607" alt="The FileSender upload page on a laptop, with a file list and transfer options" loading="lazy">
+      </div>
+      <div class="txt">
+        <p class="kicker">Last release V3.16, 7 December 2026</p>
+        <h2>An application your institution runs</h2>
+        <p>Privacy and data security are a priority for organisations and individuals alike, yet secure and transparent file sharing is hard to find. In most services, users never learn what happens to their files, even after deletion.</p>
+        <p>Institutions install FileSender on their own servers, connect it to their own directory and set their own retention rules. The software is open source under the BSD licence, and a national research network can offer it white label to its members.</p>
+        <p><a href="about/">Read about the project</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="kicker">What it does</p>
+      <h2>What FileSender does</h2>
+      <ul class="facts">
+        <li><b>Any file size.</b> Chunked, parallel uploads, resumed inside the page when the connection drops.</li>
+        <li><b>Encryption in the browser.</b> Files can be encrypted with a password before they leave the client.</li>
+        <li><b>Expiry and download limits.</b> A transfer is deleted after a date and can be capped by downloads.</li>
+        <li><b>Recipients or a link.</b> Send by email, or share a link. Guests need no account.</li>
+        <li><b>Your identity provider.</b> SAML2 and OIDC, compatible with eduGAIN federations.</li>
+        <li><b>Your storage.</b> Local disks or S3 buckets, one server or several behind a balancer.</li>
+        <li><b>Folders and archives.</b> Upload a directory, download everything as one ZIP.</li>
+        <li><b>Automation.</b> A REST API and command line scripts for recurring work.</li>
+        <li><b>Upload vouchers.</b> Let people outside the institution send files to you.</li>
+        <li><b>Audit and shredding.</b> An audit trail per transfer, and overwriting on deletion.</li>
+      </ul>
+      <p style="margin-top:28px"><a class="btn line" href="features/">All features in detail</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">The interface</p>
+      <h2>Three screens people use every day</h2>
+      <p class="lead">Screenshots from a 3.16 installation: choosing files, setting the rules, and the page a recipient sees.</p>
+      <div class="shots">
+        <figure class="shot">
+          <img src="assets/shots/upload-files.webp" width="1400" height="809" alt="FileSender upload page with three selected files and their sizes" loading="lazy">
+          <figcaption>Selecting files. Folders can be dropped as well.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/shots/upload-options.webp" width="1400" height="896" alt="FileSender transfer options: link or email, password encryption and expiry date" loading="lazy">
+          <figcaption>Choosing link or email, encryption and expiry.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot" style="margin-top:26px">
+        <img src="assets/shots/download.webp" width="1400" height="568" alt="Download page showing sender, expiry date, transfer size and file selection" loading="lazy">
+        <figcaption>What the recipient sees: sender, expiry date, size, and one click to download everything as an archive.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Who runs it</p>
+      <h2>Universities, public bodies and research groups</h2>
+      <div class="grid3">
+        <div class="card">
+          <h3>Universities</h3>
+          <p>Exchange research data and administrative documents under the institution's own identity and retention rules, without a shadow IT service in between.</p>
+        </div>
+        <div class="card">
+          <h3>Public bodies</h3>
+          <p>Move files that cannot go through a consumer service, with an audit trail, a defined retention period and a data processing story that can be defended.</p>
+        </div>
+        <div class="card">
+          <h3>Research groups</h3>
+          <p>Hand large datasets to external collaborators who should not have to install a client or create an account first.</p>
+        </div>
+      </div>
+      <p style="margin-top:26px"><a href="how-it-works/">See how a transfer works</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split rev">
+      <div class="media">
+        <img src="assets/illustratie-2.webp" width="456" height="369" alt="Illustration of a person choosing who receives a file" loading="lazy">
+      </div>
+      <div class="txt">
+        <h2>Take control</h2>
+        <p>Do you know what happens to the files you exchange through a file sharing website? With FileSender the answer is written down: who may download, until when, how often, and what happens to the data afterwards.</p>
+        <p><a href="security/">How FileSender handles security and data protection</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Deploy it</p>
+      <h2>One server, or a container with S3 behind it</h2>
+      <p class="lead">FileSender runs on PHP with MySQL or MariaDB behind nginx or Apache. Storage is either a local filesystem or an S3 bucket. Authentication is a SAML2 or OIDC identity provider, so there is no separate account to manage.</p>
+      <div class="grid3">
+        <div class="card"><h3>Requirements</h3><p>PHP 8, MySQL or MariaDB, a web server, and about 1 GB of disk for the application. Data storage scales with the transfers.</p></div>
+        <div class="card"><h3>Identity</h3><p>SimpleSAMLphp for SAML2, or OIDC against any compliant provider. Test installations can run without a federation.</p></div>
+        <div class="card"><h3>Operations</h3><p>A cron job expires transfers, removes failed uploads and cleans audit logs. Rates and quotas are configurable per site.</p></div>
+      </div>
+      <p style="margin-top:26px"><a href="deployment/">Deployment details and requirements</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Known limits in 3.16</h2>
+      <p class="lead">Four limitations are worth knowing before a pilot, and all four are being worked on.</p>
+      <ul class="facts">
+        <li><b>No resume after a browser reload.</b> A dropped connection is retried in the page, a closed tab means uploading again.</li>
+        <li><b>Checksums are being added.</b> A recipient cannot yet see a hash to verify the download.</li>
+        <li><b>No outbound webhooks.</b> Integrations poll the REST API instead of receiving events.</li>
+        <li><b>No native mobile apps.</b> The interface is responsive and works in a mobile browser.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="txt">
+        <h2>Community and governance</h2>
+        <p>FileSender is governed by a board under the Commons Conservancy. Development happens in the open on GitHub, with contributions from national research and education networks across Europe.</p>
+        <p><a href="about/">About the project and the people behind it</a></p>
+      </div>
+      <div class="media flat" style="text-align:center;padding:40px 26px">
+        <p style="font-size:20px;color:#333;font-weight:800;margin:0 0 6px">Take part</p>
+        <p style="margin:0 0 18px">The source is on GitHub, the mailing lists are open, and issues are read by the people who write the code.</p>
+        <a class="btn" href="https://github.com/filesender/filesender">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,5 @@
+Contact: mailto:filesenderboard@commonsconservancy.org
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en, de
+Canonical: https://filesender.org/.well-known/security.txt
+Policy: https://filesender.org/security/

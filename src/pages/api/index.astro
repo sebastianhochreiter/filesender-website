@@ -1,0 +1,59 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender REST API and command line automation" description="Create transfers, upload, download and inspect files without a browser. Endpoints, authentication, error codes and the command line scripts that ship with FileSender." path="/api/">
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / API</p>
+    <h1 style="max-width:22ch">Automation without a browser</h1>
+    <p class="lead">The same operations a person performs in the interface are available as JSON over HTTP, and as scripts that ship with the application.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>The shape of the API</h2>
+    <table class="table">
+      <tr><th style="width:34%">Resource</th><th>What you can do</th></tr>
+      <tr><td><code>/transfer</code></td><td>Create a transfer, update it, complete it, remind a recipient, or read its state and files.</td></tr>
+      <tr><td><code>/file</code></td><td>Create a file record, send chunks at an offset, mark it complete, and read its metadata.</td></tr>
+      <tr><td><code>/guest</code></td><td>Create and manage guest access, including vouchers with their own limits.</td></tr>
+      <tr><td><code>/info</code></td><td>Site name, URL, limits and the configuration a client needs before it starts.</td></tr>
+    </table>
+    <p>Authentication is either a session after login, or a token tied to the transfer. Uploads use a security token that rotates, which has to be carried on every request.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Errors that tell you what to do</h2>
+    <p>Error bodies are JSON with a message key and, where useful, details. The status codes separate the cases a client has to treat differently: a missing parameter is not the same as a transfer that cannot be completed yet.</p>
+    <table class="table">
+      <tr><th style="width:20%">Status</th><th>Meaning for a client</th></tr>
+      <tr><td>400</td><td>The request is malformed, or a parameter is missing or out of range.</td></tr>
+      <tr><td>401, 403</td><td>No session, or a caller that does not own the resource.</td></tr>
+      <tr><td>409</td><td>The request conflicts with the current state and may succeed later, for example a completion sent before the last file landed.</td></tr>
+      <tr><td>422</td><td>The parameters are well formed but rejected by a sanity check.</td></tr>
+      <tr><td>500</td><td>Something failed on the server and the request was not applied.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Command line</h2>
+    <p>The scripts under <code>scripts/client</code> create a transfer and upload files from a shell, which is how most recurring jobs are built. Maintenance scripts under <code>scripts/task</code> are what the cron job runs: expiry, cleanup and statistics.</p>
+    <p>A more complete command line client, with subcommands, JSON output and proper exit codes, is being worked on in the open.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Integrating</h2>
+    <p>Two things make an integration pleasant: knowing which endpoints exist, and knowing what an error means. The documentation lists the endpoints today in prose. A machine readable description is proposed, so generated clients and tests can rely on one source.</p>
+    <p><a class="btn line" href="https://docs.filesender.org/">REST documentation</a></p>
+  </div>
+</section>
+</Base>

@@ -1,0 +1,21 @@
+{
+  "name": "filesender-website",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/fetch-releases.mjs && astro build",
+    "build:offline": "astro build",
+    "releases": "node scripts/fetch-releases.mjs",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.5.0"
+  },
+  "type": "module"
+}

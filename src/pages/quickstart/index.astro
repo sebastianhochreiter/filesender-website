@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender quickstart: a working install in ten minutes" description="Install FileSender on Debian or Ubuntu: packages, database, configuration, schema, cron job and the web server block, with the configuration values that matter." path="/quickstart/" translation="/de/quickstart/">
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / Quickstart</p>
+    <h1 style="max-width:24ch">A working installation in about ten minutes</h1>
+    <p class="lead">This is the shortest path to a running instance on Debian or Ubuntu, for testing. For a production installation, follow the full guide in the documentation: the steps are the same, the details are not.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>1. Packages</h2>
+<pre><code>sudo apt install nginx mariadb-server \
+  php8.4-fpm php8.4-cli php8.4-mysql php8.4-intl \
+  php8.4-mbstring php8.4-curl php8.4-xml php8.4-zip git</code></pre>
+
+    <h2>2. Database</h2>
+<pre><code>sudo mariadb -e "CREATE DATABASE filesender CHARACTER SET utf8mb4;
+CREATE USER 'filesender'@'localhost' IDENTIFIED BY 'change-me';
+GRANT ALL ON filesender.* TO 'filesender'@'localhost';"</code></pre>
+
+    <h2>3. Code</h2>
+    <p>Take the current release from the releases page and unpack it into the web root, or clone the repository when you want to follow development.</p>
+<pre><code>sudo mkdir -p /opt/filesender
+sudo chown www-data:www-data /opt/filesender
+sudo -u www-data git clone https://github.com/filesender/filesender.git /opt/filesender/filesender
+cd /opt/filesender/filesender && git checkout 3.16</code></pre>
+
+    <h2>4. Configuration</h2>
+<pre><code>sudo -u www-data cp config/config_sample.php config/config.php</code></pre>
+    <p>Set at least these values in <code>config/config.php</code>:</p>
+<pre><code>$config['site_url']  = 'https://files.example.org';
+$config['site_name'] = 'File transfer';
+$config['db_type']     = 'mysql';
+$config['db_host']     = 'localhost';
+$config['db_database'] = 'filesender';
+$config['db_username'] = 'filesender';
+$config['db_password'] = 'change-me';
+$config['admin']       = 'admin@example.org';
+$config['mail_from']   = 'filesender@example.org';</code></pre>
+    <p class="note">For a first test, skip the identity provider and set <code>auth_sp_type</code> to <code>fake</code> with <code>auth_sp_fake_authenticated</code>. Never leave that on an installation that can be reached from the internet.</p>
+
+    <h2>5. Schema and cron</h2>
+<pre><code>sudo -u www-data php8.4 scripts/upgrade.php</code></pre>
+<pre><code>*/10 * * * * www-data php8.4 /opt/filesender/filesender/scripts/task/cron.php</code></pre>
+
+    <h2>6. Web server and PHP</h2>
+    <p>Point the document root at <code>www/</code>, pass PHP to the FPM socket, and allow a body size that is larger than one chunk.</p>
+<pre><code>server &#123;
+    listen 443 ssl;
+    server_name files.example.org;
+    root /opt/filesender/filesender/www;
+    client_max_body_size 64m;
+
+    location / &#123; try_files $uri $uri/ /index.php?$args; &#125;
+
+    location ~ \.php$ &#123;
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_read_timeout 3600;
+    &#125;
+&#125;</code></pre>
+
+    <h2>7. Check</h2>
+    <p>Open the site, upload a file to yourself, download it, and compare the checksum of the file on disk with the one you uploaded. Then look at the cron output and the PHP error log once, so you know where to look when something goes wrong later.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What to read next</h2>
+    <p><a href="../deployment/">Deployment</a> covers storage, quotas, reverse proxies and the mistakes that cost an afternoon. <a href="../security/">Security</a> lists the decisions an operator has to make before the first real transfer.</p>
+  </div>
+</section>
+</Base>

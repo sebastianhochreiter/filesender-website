@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="About FileSender and the Commons Conservancy" description="FileSender is an open source project governed by a board under the Commons Conservancy, developed with national research and education networks across Europe." path="/about/" schema={`{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About FileSender",
+  "url": "https://filesender.org/about/"
+}`}>
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / About</p>
+    <h1 style="max-width:22ch">About the FileSender project</h1>
+    <p class="lead">FileSender exists because research networks needed a way to move large files that did not depend on a commercial service. It has been developed in the open since 2009.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap split">
+    <div class="txt">
+      <h2>Who is behind it</h2>
+      <p>The project is governed by a board under the Commons Conservancy, a foundation that provides a legal home for open source projects. Development is funded and contributed by national research and education networks, and the code is written by people who operate installations themselves.</p>
+      <p>That combination is why the software behaves like infrastructure: conservative defaults, a documented configuration key for everything, and no feature that only works with a vendor account.</p>
+    </div>
+    <div class="media"><img src="../assets/illustratie-3.webp" width="435" height="360" alt="Illustration of a person trying the application" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How the project works</h2>
+    <table class="table">
+      <tr><th style="width:30%">Part</th><th>Role</th></tr>
+      <tr><td>Board</td><td>Governance, budget, and the legal side under the Commons Conservancy.</td></tr>
+      <tr><td>Maintainers</td><td>Review, merge and release. They answer issues in the open.</td></tr>
+      <tr><td>Contributors</td><td>Networks and individuals who send patches, translations and documentation.</td></tr>
+      <tr><td>Operators</td><td>The people running installations, whose reports shape the roadmap.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Take part</h2>
+    <p>Bug reports with a reproduction are the most useful contribution. Translations, documentation fixes and small patches are welcome, and a conversation before a large change saves everyone time.</p>
+    <p style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href="https://github.com/filesender/filesender">GitHub</a>
+      <a class="btn line" href="https://docs.filesender.org/filesender/mailinglist">Mailing lists</a>
+      <a class="btn line" href="mailto:filesenderboard@commonsconservancy.org">Contact the board</a>
+    </p>
+  </div>
+</section>
+</Base>

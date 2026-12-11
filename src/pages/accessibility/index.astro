@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender accessibility" description="FileSender aims at WCAG 2.2 AA: keyboard operation, visible focus, named controls, readable contrast. What is done, what is in progress and how to report a barrier." path="/accessibility/">
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / Accessibility</p>
+    <h1 style="max-width:22ch">Usable with a keyboard, a screen reader or a phone</h1>
+    <p class="lead">Public bodies in Europe are bound by accessibility rules when they procure software. FileSender treats that as a requirement of the product, not as a project at the end.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>What is in place</h2>
+    <ul class="facts">
+      <li><b>Keyboard operation.</b> The upload flow, the file list and the dialogs can be used without a mouse.</li>
+      <li><b>Visible focus.</b> A focus ring with sufficient contrast on every interactive element.</li>
+      <li><b>Named controls.</b> Links and buttons that only carried an icon now have an accessible name.</li>
+      <li><b>Dialog semantics.</b> Dialogs announce their title and expose a labelled close control.</li>
+      <li><b>Contrast.</b> The danger colour was raised to 5.2:1 against white, hover and active states included.</li>
+      <li><b>Heading structure.</b> Pages no longer skip levels, so a screen reader outline makes sense.</li>
+      <li><b>Zoom and reflow.</b> The interface is usable at 200 percent zoom and on a narrow screen.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What is still open</h2>
+    <p>The file table is built by script and does not yet expose table semantics, which makes row and column navigation harder than it should be. The file list is the next piece. After that, a pass with a real screen reader on the whole upload flow.</p>
+    <p>Accessibility work is tracked in the open, with each change described and tested before it is proposed.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Reporting a barrier</h2>
+    <p>If something is unusable for you, say which page, which browser and which assistive technology. That is enough to reproduce it, and reproducible reports get fixed.</p>
+    <p><a class="btn" href="mailto:filesenderboard@commonsconservancy.org">Report an accessibility problem</a></p>
+  </div>
+</section>
+</Base>

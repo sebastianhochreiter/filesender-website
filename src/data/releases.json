@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Release 3.16",
+    "tag": "3.16",
+    "url": "https://github.com/filesender/filesender/releases/tag/3.16",
+    "published": "2026-12-07T08:08:26Z",
+    "prerelease": false,
+    "summary": "Release date: 7 December 2026 Documentation is available at https://docs.filesender.org/filesender/v3.0/install/"
+  },
+  {
+    "name": "Release 2.71",
+    "tag": "2.71",
+    "url": "https://github.com/filesender/filesender/releases/tag/filesender-2.71",
+    "published": "2026-12-07T08:14:16Z",
+    "prerelease": false,
+    "summary": "Release date: 7 December 2026.  It is the FileSender board policy for master to contain the source code for the current release. The version updates are done 'en masse' to master (or master3 for 3.x) at time of release through a patch bounce policy."
+  },
+  {
+    "name": "Release 3.15",
+    "tag": "3.15",
+    "url": "https://github.com/filesender/filesender/releases/tag/3.15",
+    "published": "2026-10-20T23:23:08Z",
+    "prerelease": false,
+    "summary": "Release date: 21 October2026 Documentation is available at https://docs.filesender.org/filesender/v3.0/install/"
+  },
+  {
+    "name": "Release 3.14",
+    "tag": "3.14",
+    "url": "https://github.com/filesender/filesender/releases/tag/3.14",
+    "published": "2026-10-20T00:23:58Z",
+    "prerelease": false,
+    "summary": "Release date: 20 October2026 Documentation is available at https://docs.filesender.org/filesender/v3.0/install/"
+  },
+  {
+    "name": "Release 3.13",
+    "tag": "3.13",
+    "url": "https://github.com/filesender/filesender/releases/tag/3.13",
+    "published": "2026-09-21T00:18:12Z",
+    "prerelease": false,
+    "summary": "Release date: 21 September 2026 Documentation is available at https://docs.filesender.org/filesender/v3.0/install/"
+  },
+  {
+    "name": "Release 3.12",
+    "tag": "3.12",
+    "url": "https://github.com/filesender/filesender/releases/tag/3.12",
+    "published": "2026-09-03T03:54:19Z",
+    "prerelease": false,
+    "summary": "Release date: 3 September 2026 Documentation is available at https://docs.filesender.org/filesender/v3.0/install/"
+  },
+  {
+    "name": "Release 2.70",
+    "tag": "2.70",
+    "url": "https://github.com/filesender/filesender/releases/tag/filesender-2.70",
+    "published": "2026-09-03T03:37:47Z",
+    "prerelease": false,
+    "summary": "Release date: 3 September 2026.  It is the FileSender board policy for master to contain the source code for the current release. The version updates are done 'en masse' to master (or master3 for 3.x) at time of release through a patch bounce policy."
+  },
+  {
+    "name": "Release 3.11",
+    "tag": "3.11",
+    "url": "https://github.com/filesender/filesender/releases/tag/3.11",
+    "published": "2026-07-23T02:22:39Z",
+    "prerelease": false,
+    "summary": "Release date: 23 July 2026 Documentation is available at https://docs.filesender.org/filesender/v3.0/install/"
+  },
+  {
+    "name": "Release 2.69",
+    "tag": "2.69",
+    "url": "https://github.com/filesender/filesender/releases/tag/filesender-2.69",
+    "published": "2026-07-23T01:11:52Z",
+    "prerelease": false,
+    "summary": "Release date: 23 July 2026.  It is the FileSender board policy for master to contain the source code for the current release. The version updates are done 'en masse' to master (or master3 for 3.x) at time of release through a patch bounce policy."
+  },
+  {
+    "name": "Release 3.10",
+    "tag": "3.10",
+    "url": "https://github.com/filesender/filesender/releases/tag/3.10",
+    "published": "2026-06-09T00:31:18Z",
+    "prerelease": false,
+    "summary": "Release date: 9 June 2026 Documentation is available at https://docs.filesender.org/filesender/v3.0/install/"
+  }
+]

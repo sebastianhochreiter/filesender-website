@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="When to use FileSender and when to use something else" description="An honest comparison: FileSender against Globus and commercial transfer services, with the cases where a data mover or a commercial service is the better choice." path="/compare/" translation="/de/compare/" schema={`{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FileSender","item":"https://filesender.org/"},{"@type":"ListItem","position":2,"name":"When to use it","item":"https://filesender.org/compare/"}]}`}>
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / When to use it</p>
+    <h1 style="max-width:24ch">When FileSender is the right tool, and when it is not</h1>
+    <p class="lead">There are good reasons to use a research data mover, and good reasons to use a commercial transfer service. This page says which is which, including the cases where FileSender is the wrong answer.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <h2>Against the alternatives</h2>
+    <table class="table">
+      <tr><th style="width:24%">Criterion</th><th>FileSender</th><th>Globus</th><th>Transfer services</th></tr>
+      <tr><td>Who runs it</td><td>The institution</td><td>A service operated by the institution on its own endpoints</td><td>A vendor</td></tr>
+      <tr><td>Client needed</td><td>Browser only</td><td>Browser, CLI or SDK, with an endpoint installed at each site</td><td>Browser or app</td></tr>
+      <tr><td>Person to person</td><td>The main use case</td><td>Possible, but built for endpoint to endpoint</td><td>The main use case</td></tr>
+      <tr><td>Very large data</td><td>Works, browser bound</td><td>Built for terabytes, tuned for bandwidth</td><td>Limited by the plan and the vendor</td></tr>
+      <tr><td>Resume</td><td>Inside the page, not after a reload</td><td>Automatic, task based</td><td>Varies, often none</td></tr>
+      <tr><td>Checksum verification</td><td>In progress</td><td>Standard</td><td>Rarely visible</td></tr>
+      <tr><td>Recurring transfers</td><td>API and scripts</td><td>Timers and CLI, its strongest area</td><td>No</td></tr>
+      <tr><td>Identity</td><td>The institution's own SAML2 or OIDC</td><td>Globus identity, linked to the institution</td><td>Vendor account</td></tr>
+      <tr><td>Retention and deletion</td><td>Defined by the operator</td><td>Defined by the endpoint owner</td><td>Defined by the vendor</td></tr>
+      <tr><td>Cost</td><td>Servers and staff time</td><td>Subscription per endpoint or per user</td><td>Subscription per seat or per gigabyte</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Use FileSender when</h2>
+    <ul class="facts">
+      <li><b>Someone outside the institution needs a file.</b> One link, no account, an expiry date, and a record that it was downloaded.</li>
+      <li><b>The data must not leave the institution's control.</b> Files stay on your storage, subject to your retention rules.</li>
+      <li><b>The sender is a person, not a pipeline.</b> A browser and a login are the whole setup.</li>
+      <li><b>You want the audit trail in your own hands.</b> Who sent what, who downloaded it, and when it was deleted.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Use something else when</h2>
+    <ul class="facts">
+      <li><b>The job is a scheduled, unattended data movement.</b> Globus timers or rsync over SSH are built for that, and FileSender is not.</li>
+      <li><b>You move tens of terabytes regularly.</b> FileSender works, but a data mover with parallel streams and verified retries is the better tool.</li>
+      <li><b>You need a client side mount or a filesystem view.</b> That is Globus or a network filesystem, not a transfer website.</li>
+      <li><b>You only send a file once a year.</b> Running a service for that is more work than the file is worth.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>They coexist</h2>
+    <p>Most installations do not replace anything. A research network runs Globus for bulk movement between clusters, and FileSender for the daily case of a person sending a dataset to someone who has no account anywhere. The overhead is one virtual machine and one cron job.</p>
+  </div>
+</section>
+</Base>

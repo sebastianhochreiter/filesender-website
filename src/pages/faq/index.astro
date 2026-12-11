@@ -1,0 +1,227 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = true;
+---
+<Base title="FileSender FAQ: size, encryption, identity, retention" description="Sixteen answers about FileSender: file size limits, browser encryption, SAML2 and OIDC, retention and deletion, the REST API, accessibility, licensing and system requirements." path="/faq/" translation="/de/faq/" schema={`{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is FileSender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FileSender is an open source web application that an institution installs on its own servers to send large files. Users sign in with the institution's existing account, upload files of any size, and decide who may download them, until when and how often."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FileSender free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The software is released under the BSD 3 clause licence and can be used, modified and redistributed without a fee, including commercially and white label. Running it costs what the server and the storage cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How large can a file be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no application level limit on the size of a single file or a transfer. What limits you is the configuration of the site and the space you give it. Uploads are chunked, so a browser does not have to hold the whole file in memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FileSender encrypt files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Transport is encrypted with TLS. On top of that, a sender can encrypt the file in the browser with a password before it is uploaded, so the server stores ciphertext and never sees the password. Without that password nobody, including the operator, can read the file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the files stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On local disk or in an S3 compatible bucket, depending on configuration. The files stay on infrastructure the institution controls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a cloud version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FileSender is software you run. Some national research networks offer it as a service to their member institutions, which is still their infrastructure, not a third party cloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do recipients need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, by default a recipient only needs the link, and a password if the sender set one. A site can require authentication for downloads if its policy demands it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long are files kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Until the expiry date of the transfer, which the sender chooses within the range the site allows. A download limit can close a transfer earlier. Deletion is done by the cron job, optionally with shredding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which identity providers are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SAML2 through SimpleSAMLphp, which covers eduGAIN and most university federations, and OpenID Connect for providers such as Keycloak or Entra ID. A local identity provider is documented for tests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FileSender have an API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Transfers, files, guests and site information are available as JSON over HTTP, and command line scripts ship with the application for creating transfers and uploading without a browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I resume an interrupted upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inside the page, a dropped chunk is retried and a silent chunk is aborted and sent again. After a browser reload the upload starts over; resuming across sessions is not implemented yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I verify a download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet in a way a recipient can see. Checksums per file are being added, after which the download page will show a hash. Until then, integrity relies on TLS and on the storage layer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the system requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PHP 8 with a database driver and intl, MySQL or MariaDB, nginx or Apache, and a cron job. Storage is local disk or S3. About a gigabyte for the application itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who develops FileSender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The project is governed by a board under the Commons Conservancy, with contributions from national research and education networks and individual developers. Development happens in the open on GitHub."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FileSender accessible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It aims at WCAG 2.2 AA and much of it is in place: keyboard operation, visible focus, named controls, dialog semantics and contrast. The file table still lacks table semantics, which is being worked on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which licence does FileSender use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BSD 3 clause. You may run it, change it and offer it as a service, provided the copyright notice is kept."
+      }
+    }
+  ]
+}`}>
+<section>
+  <div class="wrap">
+    <p class="crumb"><a href="../">FileSender</a> / FAQ</p>
+    <h1 style="max-width:22ch">Questions people actually ask</h1>
+    <p class="lead">Sixteen answers about size, encryption, identity, retention and licensing. If yours is missing, the documentation goes deeper and the mailing list answers.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <details>
+      <summary>What is FileSender?</summary>
+      <p>FileSender is an open source web application that an institution installs on its own servers to send large files. Users sign in with the institution's existing account, upload files of any size, and decide who may download them, until when and how often.</p>
+    </details>
+    <details>
+      <summary>Is FileSender free?</summary>
+      <p>Yes. The software is released under the BSD 3 clause licence and can be used, modified and redistributed without a fee, including commercially and white label. Running it costs what the server and the storage cost.</p>
+    </details>
+    <details>
+      <summary>How large can a file be?</summary>
+      <p>There is no application level limit on the size of a single file or a transfer. What limits you is the configuration of the site and the space you give it. Uploads are chunked, so a browser does not have to hold the whole file in memory.</p>
+    </details>
+    <details>
+      <summary>Does FileSender encrypt files?</summary>
+      <p>Transport is encrypted with TLS. On top of that, a sender can encrypt the file in the browser with a password before it is uploaded, so the server stores ciphertext and never sees the password. Without that password nobody, including the operator, can read the file.</p>
+    </details>
+    <details>
+      <summary>Where are the files stored?</summary>
+      <p>On local disk or in an S3 compatible bucket, depending on configuration. The files stay on infrastructure the institution controls.</p>
+    </details>
+    <details>
+      <summary>Is there a cloud version?</summary>
+      <p>No. FileSender is software you run. Some national research networks offer it as a service to their member institutions, which is still their infrastructure, not a third party cloud.</p>
+    </details>
+    <details>
+      <summary>Do recipients need an account?</summary>
+      <p>No, by default a recipient only needs the link, and a password if the sender set one. A site can require authentication for downloads if its policy demands it.</p>
+    </details>
+    <details>
+      <summary>How long are files kept?</summary>
+      <p>Until the expiry date of the transfer, which the sender chooses within the range the site allows. A download limit can close a transfer earlier. Deletion is done by the cron job, optionally with shredding.</p>
+    </details>
+    <details>
+      <summary>Which identity providers are supported?</summary>
+      <p>SAML2 through SimpleSAMLphp, which covers eduGAIN and most university federations, and OpenID Connect for providers such as Keycloak or Entra ID. A local identity provider is documented for tests.</p>
+    </details>
+    <details>
+      <summary>Does FileSender have an API?</summary>
+      <p>Yes. Transfers, files, guests and site information are available as JSON over HTTP, and command line scripts ship with the application for creating transfers and uploading without a browser.</p>
+    </details>
+    <details>
+      <summary>Can I resume an interrupted upload?</summary>
+      <p>Inside the page, a dropped chunk is retried and a silent chunk is aborted and sent again. After a browser reload the upload starts over; resuming across sessions is not implemented yet.</p>
+    </details>
+    <details>
+      <summary>How do I verify a download?</summary>
+      <p>Not yet in a way a recipient can see. Checksums per file are being added, after which the download page will show a hash. Until then, integrity relies on TLS and on the storage layer.</p>
+    </details>
+    <details>
+      <summary>What are the system requirements?</summary>
+      <p>PHP 8 with a database driver and intl, MySQL or MariaDB, nginx or Apache, and a cron job. Storage is local disk or S3. About a gigabyte for the application itself.</p>
+    </details>
+    <details>
+      <summary>Who develops FileSender?</summary>
+      <p>The project is governed by a board under the Commons Conservancy, with contributions from national research and education networks and individual developers. Development happens in the open on GitHub.</p>
+    </details>
+    <details>
+      <summary>Is FileSender accessible?</summary>
+      <p>It aims at WCAG 2.2 AA and much of it is in place: keyboard operation, visible focus, named controls, dialog semantics and contrast. The file table still lacks table semantics, which is being worked on.</p>
+    </details>
+    <details>
+      <summary>Which licence does FileSender use?</summary>
+      <p>BSD 3 clause. You may run it, change it and offer it as a service, provided the copyright notice is kept.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Still stuck</h2>
+    <p>The documentation covers installation, configuration and the API in detail. The mailing lists are where operators compare notes, and the issue tracker is where bugs are reported.</p>
+    <p style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href="https://docs.filesender.org/">Documentation</a>
+      <a class="btn line" href="https://docs.filesender.org/filesender/mailinglist">Mailing lists</a>
+    </p>
+  </div>
+</section>
+</Base>
